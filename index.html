@@ -44,6 +44,8 @@ li{margin-bottom:6px}ol{padding-left:20px}
 <h1>Panel blower kandang broiler</h1>
 <p class="s">2 lantai, 12 × 75 m, tinggi 2 m, 6 blower per lantai. Ini panduan dan simulasi, tidak tersambung ke panel asli. Suhu target mengacu Ross Broiler Handbook 2025, syarat cooling pad mengacu panduan Cobb.</p>
 <section>
+<label>Tanggal DOC masuk<input id="dc" type="date"></label>
+<p class="s">Jika tanggal DOC diisi, usia dihitung otomatis tiap hari.</p>
 <label>Usia ayam (hari)<input id="u" type="number" min="1" max="45" value="30" inputmode="numeric"></label>
 <label>Suhu lantai 1 (°C)<input id="t1" type="number" step="0.5" value="24.5" inputmode="decimal"></label>
 <label>Suhu lantai 2 (°C)<input id="t2" type="number" step="0.5" value="26" inputmode="decimal"></label>
@@ -66,12 +68,33 @@ li{margin-bottom:6px}ol{padding-left:20px}
 <label>Gejala<select id="g"><option>Bergerombol</option><option>Megap-megap</option><option>Lesu, diam</option></select></label>
 <ol id="h" aria-live="polite"></ol>
 </section>
+<h2>Kalkulator angin</h2>
+<section><label>Kapasitas 1 blower (m³/jam)<input id="cb" type="number" value="36000" inputmode="numeric"></label>
+<label>Jumlah blower per lantai<input id="cn" type="number" min="1" max="12" value="6" inputmode="numeric"></label>
+<label>Lebar kandang (m)<input id="cw" type="number" value="12" step="0.5" inputmode="decimal"></label>
+<label>Tinggi kandang (m)<input id="ch" type="number" value="2" step="0.1" inputmode="decimal"></label>
+<label>Populasi per lantai (ekor)<input id="cp" type="number" value="12500" inputmode="numeric"></label>
+<table class="tt"><thead><tr><th>Blower jalan</th><th>Angin</th><th>Untuk usia ini</th></tr></thead><tbody id="ct"></tbody></table>
+<p class="s" id="cm"></p>
+<p class="s">Isi kapasitas blower dari spesifikasinya pada tekanan kerja kandang. Angka bawaan hanya asumsi. Kebutuhan ventilasi minimum per ekor adalah acuan kasar.</p></section>
+<h2>Catatan harian</h2>
+<section><label>Tanggal<input id="ld" type="date"></label>
+<label>Lantai<select id="lf"><option>1</option><option>2</option></select></label>
+<label>Suhu (°C)<input id="lt" type="number" step="0.5" inputmode="decimal"></label>
+<label>RH (%)<input id="lh" type="number" inputmode="numeric"></label>
+<label>Ayam mati (ekor)<input id="lm" type="number" min="0" inputmode="numeric"></label>
+<label>Pakan (kg)<input id="lp" type="number" inputmode="decimal"></label>
+<label>Bobot rata-rata (g)<input id="lw" type="number" inputmode="numeric"></label>
+<p><button id="lsv" type="button">Simpan catatan</button> <button id="lcsv" type="button">Unduh CSV</button> <button id="lcl" type="button">Hapus semua</button></p>
+<p class="s" id="ls" aria-live="polite"></p>
+<table class="tt"><thead><tr><th>Tgl</th><th>Lt</th><th>Usia</th><th>Suhu/RH</th><th>Mati</th></tr></thead><tbody id="lb"></tbody></table>
+<p class="s">Menampilkan 14 catatan terakhir. Data tersimpan di browser HP ini, jadi unduh CSV sebagai cadangan.</p></section>
 <h2>Perawatan dan pengecekan</h2>
 <section><ol><li>Alarm terpisah dari panel utama dan genset otomatis, uji rutin.</li><li>Kalibrasi sensor suhu dan RH tiap periode. Pasang setinggi ayam, jauh dari pemanas dan sinar matahari.</li><li>Cek blower: bearing, belt, bilah, dan kecepatan putar. Bersihkan debu dan bulu.</li><li>Pad: kosongkan bak tiap 2 minggu, keringkan sekali sehari, beri naungan, dan bersihkan lumut.</li><li>Pagar pembatas ayam kira-kira tiap 40 m agar ayam tidak menumpuk di sisi pad.</li><li>Ukur kecepatan angin tiap minggu di 3–4 titik setinggi ayam, 10–30 m dari blower.</li></ol><p class="s">Sumber: Aviagen, Essential Ventilation Management (2019).</p></section>
 <p class="s">Semua angka hanya titik awal. Cocokkan dengan panduan strain DOC dan kondisi kandang. Jika banyak ayam lesu atau kematian naik, segera hubungi dokter hewan atau PPL.</p>
 </main>
 <script>
-const $=i=>document.getElementById(i),ids=['u','t1','t2','rh','g'];
+const $=i=>document.getElementById(i),ids=['u','t1','t2','rh','g','dc','cb','cn','cw','ch','cp'];
 const P=[[3,30,30,0,29,'Cek tembolok terisi, air dan pakan mudah dijangkau, sekam hangat.'],[7,28,30,0,27,'Cek pemanas merata, pisahkan anak ayam yang lemah.'],[14,26,45,1,25,'Cek sekam basah dan bau amonia, perluas area sesuai kepadatan.'],[21,24,60,2,23,'Cek kepadatan dan sekam, tambah angin secara bertahap.'],[28,22,90,4,0,'Cek air minum lancar dan sejuk, cek kaki ayam.'],[99,20,100,6,0,'Jalan pelan agar ayam bangun, cek kaki lumpuh dan air minum.']];
 try{const s=JSON.parse(localStorage.getItem('pb')||'{}');ids.forEach(i=>{if(s[i]!=null)$(i).value=s[i]})}catch(e){}
 const blade='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12C9 8 10 3 13 3s3 6-1 9c5-1 9 2 8 5s-6 2-8-4c-1 5-6 7-8 5s2-7 8-6z"/></svg>';
@@ -83,6 +106,29 @@ $('rs').onclick=()=>{T=D.map(x=>[...x]);$('tm').querySelectorAll('input').forEac
 let R={};const pdc=()=>$('pn').checked;
 function pc(u,n,mx,t,rh){const h=u>=29;return [['Usia 15 hari ke atas',u>=15],['Semua blower sudah maksimal',mx>0&&n==mx],['Suhu '+(h?'≥27':'≥28')+' °C',t>=(h?27:28)],['RH di bawah '+(h?80:75)+'%',rh<(h?80:75)],['Ayam megap-megap >20%',pdc()]]}
 function padTxt(u,n,mx,t,rh){return pc(u,n,mx,t,rh).slice(0,4).every(x=>x[1])?(pdc()?'ON':'SIAP, cek ayam megap-megap'):'OFF'}
+const E=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function ageFromDoc(){const v=$('dc').value;if(!v)return;const a=Math.floor((new Date().setHours(0,0,0,0)-new Date(v+'T00:00:00'))/864e5)+1;if(a>=1)$('u').value=Math.min(a,45)}
+function calc(u,mx,on,ok){
+const cb=+$('cb').value,cn=Math.min(12,Math.floor(+$('cn').value)),cw=+$('cw').value,ch=+$('ch').value,cp=+$('cp').value;
+if(!(cb>0&&cn>0&&cw>0&&ch>0&&cp>0)){$('ct').innerHTML='';$('cm').textContent='Isi semua kolom dengan angka lebih dari 0.';return}
+let r='';for(let n=1;n<=cn;n++){const v=n*cb/3600/(cw*ch);r+='<tr><td>'+n+'</td><td>'+v.toFixed(2)+' m/dtk</td><td>'+(ok?(n<=mx?'boleh':'di atas batas'):'')+'</td></tr>'}
+$('ct').innerHTML=r;
+if(!ok){$('cm').textContent='';return}
+const rate=u<=7?.16:u<=14?.42:u<=21?.59:u<=28?.84:u<=35?.93:1.17,need=cp*rate,ideal=Math.round(need/cb*300);
+let m='Ventilasi minimum usia ini sekitar '+Math.round(need)+' m³/jam. Dengan 1 blower, timer ON ideal sekitar '+ideal+' dtk per 5 menit; timer di aplikasi '+on+' dtk.';
+if(ideal>on)m+=' Timer di aplikasi mungkin kurang, pertimbangkan menaikkannya.';
+$('cm').textContent=m}
+let L=[];try{L=JSON.parse(localStorage.getItem('pbl')||'[]')}catch(e){}
+const saveL=()=>{try{localStorage.setItem('pbl',JSON.stringify(L))}catch(e){}};
+function renderLog(){
+$('lb').innerHTML=L.slice(-14).reverse().map(x=>'<tr><td>'+E(x.d.slice(5))+'</td><td>'+E(x.f)+'</td><td>'+E(x.a)+'</td><td>'+E(x.t)+'/'+E(x.h)+'</td><td>'+E(x.m)+'</td></tr>').join('');
+const m=L.reduce((s,x)=>s+(+x.m||0),0),pop=2*(+$('cp').value||0);
+$('ls').textContent=L.length?'Total mati '+m+' ekor'+(pop?' ('+(m/pop*100).toFixed(2)+'% dari '+pop+' ekor)':'')+'. Jumlah catatan: '+L.length+'.':'Belum ada catatan.'}
+$('lsv').onclick=()=>{const d=$('ld').value;if(!d){$('ls').textContent='Isi tanggal dulu.';return}
+const dc=$('dc').value;let a=+$('u').value;if(dc)a=Math.floor((new Date(d+'T00:00:00')-new Date(dc+'T00:00:00'))/864e5)+1;
+L.push({d:d,f:$('lf').value,a:a,t:$('lt').value,h:$('lh').value,m:$('lm').value||0,p:$('lp').value,b:$('lw').value});saveL();renderLog();['lt','lh','lm','lp','lw'].forEach(i=>$(i).value='')};
+$('lcsv').onclick=()=>{const c='tanggal,lantai,usia,suhu_C,RH_persen,mati_ekor,pakan_kg,bobot_g\n'+L.map(x=>[x.d,x.f,x.a,x.t,x.h,x.m,x.p,x.b].join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+c],{type:'text/csv'}));a.download='catatan-kandang.csv';document.body.appendChild(a);a.click();a.remove()};
+$('lcl').onclick=()=>{if(confirm('Hapus semua catatan?')){L=[];saveL();renderLog()}};
 const rows=a=>a.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('');
 function run(){
 const u=+$('u').value,rh=$('rh').value,ok=u>=1&&u<=45;R={};
@@ -95,6 +141,7 @@ const d=t-tg,n=Math.max(0,Math.min(mx,Math.floor(d/0.5+1e-9)));R[f]=pc(u,n,mx,t,
 let fans='';for(let j=1;j<=6;j++)fans+='<div class="fan'+(j<=n?' on':(!n&&j==1?' tm':''))+'">'+blade+'B'+((f-1)*6+j)+'</div>';
 el.innerHTML='<b>Lantai '+f+'</b><p>'+(n?n+' blower jalan terus (mode '+((n==mx&&u>=22)?'tunnel':'transisi')+')':'Mode minimum, timer: B'+((f-1)*6+1)+' ON '+on+' dtk, OFF '+off+' dtk')+'</p>'+(n==0&&+rh>=70&&u>7?'<p class="s">RH tinggi: cek dulu ventilasi minimum. Jika udara sudah baik tapi ayam kepanasan, turunkan target 0,5–1 °C.</p>':'')+'<div class="fans">'+fans+'</div><p class="s">Pemanas '+(!n&&t<ht?'ON':'OFF')+'. Cooling pad '+(padTxt(u,n,mx,t,+rh))+'.</p>'+(t>=Math.max(tg+5,31)||d<=-4?'<p><b>⚠ Alarm: suhu jauh dari target.</b></p>':'')});
 $('pcr').innerHTML=R[1]&&R[2]?R[1].map((c,i)=>'<tr><td>'+c[0]+'</td><td>'+(c[1]?'✓':'✗')+'</td><td>'+(R[2][i][1]?'✓':'✗')+'</td></tr>').join(''):'';
+calc(u,mx,on,ok);
 $('set').innerHTML=ok?rows([['Target suhu',tg+' °C'],['Timer minimum ON / OFF',on+' / '+off+' dtk'],['Blower kontinu maks.',mx||'Timer saja'],['Tahapan',mx?'+1 blower tiap +0,5 °C':'–'],['Pemanas ON di bawah',ht?ht+' °C':'Nonaktif'],['Cooling pad',u>=29?'Blower penuh, ≥27 °C, RH<80%':u>=15?'Blower maks., ≥28 °C, RH<75%':'OFF']]):'';
 const g=$('g').selectedIndex;
 document.querySelectorAll('#tt tr').forEach((r,i)=>r.classList.toggle('cur',ok&&i==P.indexOf(p)));
@@ -102,7 +149,10 @@ const h=g==0?['Cek suhu setinggi ayam dan hembusan angin langsung.',u<=21?'Naikk
 $('h').innerHTML=h.map(x=>'<li>'+x+'</li>').join('');
 try{localStorage.setItem('pb',JSON.stringify(Object.fromEntries(ids.map(i=>[i,$(i).value]))))}catch(e){}
 }
-ids.forEach(i=>$(i).addEventListener('input',run));$('pn').addEventListener('change',run);run();
+ageFromDoc();$('dc').addEventListener('input',()=>{ageFromDoc();run()});
+ids.forEach(i=>$(i).addEventListener('input',run));$('pn').addEventListener('change',run);
+{const t=new Date(),q=n=>String(n).padStart(2,'0');$('ld').value=t.getFullYear()+'-'+q(t.getMonth()+1)+'-'+q(t.getDate())}
+renderLog();run();
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body>
