@@ -1,0 +1,16 @@
+{
+  "name": "Panel Blower Kandang Broiler",
+  "short_name": "Panel Blower",
+  "description": "Panduan dan simulasi panel blower kandang ayam broiler.",
+  "lang": "id",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef2f0",
+  "theme_color": "#0f7a5c",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
