@@ -1,5 +1,5 @@
 // Ganti angka versi tiap kali index.html diperbarui agar HP mengambil versi baru.
-const CACHE = 'panel-blower-v4';
+const CACHE = 'panel-blower-v5';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

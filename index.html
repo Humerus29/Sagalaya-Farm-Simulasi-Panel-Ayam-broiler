@@ -30,11 +30,10 @@ table{width:100%;border-collapse:collapse}td{padding:6px 0;border-bottom:1px sol
 li{margin-bottom:6px}ol{padding-left:20px}
 .tr{display:grid;grid-template-columns:1fr 80px 80px;gap:8px;align-items:center;margin:6px 0}.tr input{width:100%}
 .tt td,.tt th{padding:6px 2px;text-align:center;font-weight:inherit}.tt td:first-child,.tt th:first-child{text-align:left}.tt th{font-size:13px;color:var(--sub);border-bottom:1px solid var(--line)}.tt tr.cur{color:var(--on);font-weight:600}
-main{padding-bottom:84px}
-#nv{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
-#nv button{flex:1;min-height:52px;border:0;border-radius:0;background:none;font-weight:600;color:var(--sub)}
-#nv button[aria-current=page]{color:var(--on);box-shadow:inset 0 3px 0 var(--on)}
-.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}.hd b{font-size:22px;line-height:1.2;white-space:nowrap}.hd div:last-child{text-align:right}
+#nv{position:sticky;top:0;z-index:5;display:flex;margin:12px 0 0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#nv button{flex:1;min-height:48px;padding:8px 2px;border:0;border-radius:0;background:none;font-size:14px;font-weight:600;color:var(--sub)}
+#nv button[aria-current=page]{color:var(--on);box-shadow:inset 0 -3px 0 var(--on)}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}.hd b{font-size:22px;line-height:1.2;white-space:nowrap}.hd>div:last-child{text-align:right}.hd h1{font-size:22px;line-height:1.2;margin:0}
 .pk{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px}.ok{background:#e3f2ec;color:#0b5a43}.wa{background:#fff3d6;color:#7a4f00}.er{background:#fde4e4;color:#8f1d1d}
 .al{border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;margin-top:12px}
 .fr{display:flex;justify-content:space-between;align-items:center}.bt{font-size:38px;font-weight:700;line-height:1.1}
@@ -52,11 +51,11 @@ main{padding-bottom:84px}
 </head>
 <body>
 <main>
-<h1>Panel blower kandang broiler</h1>
+<header id="top"><div class="hd"><div><h1>Dashboard kandang</h1><div class="s">Data dari menu Setingan dan Catatan</div></div><div><b id="dage"></b><div class="s" id="dtg"></div></div></div>
+<div class="al" id="da"></div></header>
+<nav id="nv" aria-label="Menu utama"><button type="button" data-t="dash">Dashboard</button><button type="button" data-t="set">Setingan</button><button type="button" data-t="log">Catatan</button><button type="button" data-t="vm">Kalkulator</button></nav>
 <p class="s">2 lantai, 12 × 75 m, tinggi 2 m, 6 blower per lantai. Ini panduan dan simulasi, tidak tersambung ke panel asli. Suhu target mengacu Ross Broiler Handbook 2025, syarat cooling pad mengacu panduan Cobb.</p>
 <div data-v="dash" id="dash">
-<div class="hd"><div><b>Dashboard kandang</b><div class="s">Data dari menu Setingan dan Catatan</div></div><div><b id="dage"></b><div class="s" id="dtg"></div></div></div>
-<div class="al" id="da"></div>
 <div class="s" id="dout" style="margin-top:8px"></div>
 <section><div class="fr"><b>Lantai 1</b><span class="pk" id="dp1"></span></div><div><span class="bt" id="dt1"></span> <span class="s" id="dh1"></span></div><div class="fd" id="df1"></div><div class="s" id="di1"></div></section>
 <section><div class="fr"><b>Lantai 2</b><span class="pk" id="dp2"></span></div><div><span class="bt" id="dt2"></span> <span class="s" id="dh2"></span></div><div class="fd" id="df2"></div><div class="s" id="di2"></div></section>
@@ -115,7 +114,6 @@ main{padding-bottom:84px}
 <section><ol><li>Alarm terpisah dari panel utama dan genset otomatis, uji rutin.</li><li>Kalibrasi sensor suhu dan RH tiap periode. Pasang setinggi ayam, jauh dari pemanas dan sinar matahari.</li><li>Cek blower: bearing, belt, bilah, dan kecepatan putar. Bersihkan debu dan bulu.</li><li>Pad: kosongkan bak tiap 2 minggu, keringkan sekali sehari, beri naungan, dan bersihkan lumut.</li><li>Pagar pembatas ayam kira-kira tiap 40 m agar ayam tidak menumpuk di sisi pad.</li><li>Ukur kecepatan angin tiap minggu di 3–4 titik setinggi ayam, 10–30 m dari blower.</li></ol><p class="s">Sumber: Aviagen, Essential Ventilation Management (2019).</p></section>
 <p class="s">Semua angka hanya titik awal. Cocokkan dengan panduan strain DOC dan kondisi kandang. Jika banyak ayam lesu atau kematian naik, segera hubungi dokter hewan atau PPL.</p>
 </main>
-<nav id="nv" aria-label="Menu utama"><button type="button" data-t="dash">Dashboard</button><button type="button" data-t="set">Setingan</button><button type="button" data-t="log">Catatan</button><button type="button" data-t="vm">Kalkulator</button></nav>
 <script>
 const $=i=>document.getElementById(i),ids=['u','t1','t2','rh','g','dc','cb','cn','cw','ch','cp','ot','oh'];
 const P=[[3,30,30,0,29,'Cek tembolok terisi, air dan pakan mudah dijangkau, sekam hangat.'],[7,28,30,0,27,'Cek pemanas merata, pisahkan anak ayam yang lemah.'],[14,26,45,1,25,'Cek sekam basah dan bau amonia, perluas area sesuai kepadatan.'],[21,24,60,2,23,'Cek kepadatan dan sekam, tambah angin secara bertahap.'],[28,22,90,4,0,'Cek air minum lancar dan sejuk, cek kaki ayam.'],[99,20,100,6,0,'Jalan pelan agar ayam bangun, cek kaki lumpuh dan air minum.']];
@@ -177,11 +175,11 @@ const ks=Object.keys(g).sort().slice(-7),av=ks.map(k=>g[k].reduce((a,b)=>a+b,0)/
 if(!ks.length){$('dg').innerHTML='<p class="s">Belum ada catatan suhu.</p>';return}
 const lo=Math.min(...av),rg=(Math.max(...av)-lo)||1;
 $('dg').innerHTML='<div class="gb">'+av.map(v=>'<div class="b" style="height:'+(14+(v-lo)/rg*34)+'px"></div>').join('')+'</div><div class="gb gl">'+ks.map((k,i)=>'<div class="l">'+E(k.slice(8)+'/'+k.slice(5,7))+'<br>'+av[i].toFixed(1)+'</div>').join('')+'</div>'}
-function setView(v){document.querySelectorAll('main>[data-v]').forEach(e=>e.hidden=e.dataset.v!==v);
+function setView(v){document.querySelectorAll('main>[data-v]').forEach(e=>e.hidden=e.dataset.v==='x'?v==='dash':e.dataset.v!==v);
 document.querySelectorAll('#nv button').forEach(b=>{if(b.dataset.t===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0)}
 function initViews(){let v='set';[...$('dash').parentNode.children].forEach(c=>{
 if(c.tagName=='H2'){const h=c.textContent;if(h=='Kalkulator angin')v='vm';else if(h=='Catatan harian')v='log';else if(h=='Perawatan dan pengecekan')v='vm'}
-if(c.id=='dash'||c.tagName=='H1'||c.tagName=='P')return;c.dataset.v=v});
+if(c.id=='dash'||c.id=='top'||c.id=='nv')return;if(c.tagName=='P'||c.tagName=='H1'){c.dataset.v='x';return}c.dataset.v=v});
 document.querySelectorAll('#nv button').forEach(b=>b.onclick=()=>setView(b.dataset.t));setView('dash')}
 const rows=a=>a.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('');
 function run(){
