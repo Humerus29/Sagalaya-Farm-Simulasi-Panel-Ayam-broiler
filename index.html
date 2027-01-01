@@ -57,6 +57,7 @@ main{padding-bottom:84px}
 <div data-v="dash" id="dash">
 <div class="hd"><div><b>Dashboard kandang</b><div class="s">Data dari menu Setingan dan Catatan</div></div><div><b id="dage"></b><div class="s" id="dtg"></div></div></div>
 <div class="al" id="da"></div>
+<div class="s" id="dout" style="margin-top:8px"></div>
 <section><div class="fr"><b>Lantai 1</b><span class="pk" id="dp1"></span></div><div><span class="bt" id="dt1"></span> <span class="s" id="dh1"></span></div><div class="fd" id="df1"></div><div class="s" id="di1"></div></section>
 <section><div class="fr"><b>Lantai 2</b><span class="pk" id="dp2"></span></div><div><span class="bt" id="dt2"></span> <span class="s" id="dh2"></span></div><div class="fd" id="df2"></div><div class="s" id="di2"></div></section>
 <div class="st"><section><div class="s">Mati hari ini</div><b id="dm"></b></section><section><div class="s">Total mati</div><b id="dk"></b></section><section><div class="s">Bobot rata-rata</div><b id="db"></b></section></div>
@@ -69,6 +70,8 @@ main{padding-bottom:84px}
 <label>Suhu lantai 1 (°C)<input id="t1" type="number" step="0.5" value="24.5" inputmode="decimal"></label>
 <label>Suhu lantai 2 (°C)<input id="t2" type="number" step="0.5" value="26" inputmode="decimal"></label>
 <label>Kelembapan (%)<input id="rh" type="number" min="0" max="100" value="70" inputmode="numeric"></label>
+<label>Suhu luar (°C), opsional<input id="ot" type="number" step="0.5" inputmode="decimal"></label>
+<label>RH luar (%), opsional<input id="oh" type="number" min="0" max="100" inputmode="numeric"></label>
 </section>
 <div aria-live="polite">
 <section id="f1"></section>
@@ -77,7 +80,7 @@ main{padding-bottom:84px}
 <section><table id="set"></table><p class="s">Saat suhu turun, tiap blower baru mati 0,5 °C di bawah suhu nyalanya. Pad: nyalakan hanya saat semua blower sudah maksimal dan lebih dari ±20% ayam megap-megap. Mulai dengan pompa singkat (membasahi ≤10% area pad), jaga suhu sekitar suhu saat pad dinyalakan (±1 °C), matikan saat RH 80–85%. Setiap mengubah satu blower atau pad, nilai ulang perilaku ayam 20–30 menit.</p></section>
 </div>
 <h2>Kriteria cooling pad</h2>
-<section><label><span>Lebih dari ±20% ayam megap-megap?</span><input id="pn" type="checkbox" style="width:auto"></label><table class="tt"><thead><tr><th>Syarat menyalakan</th><th>Lt 1</th><th>Lt 2</th></tr></thead><tbody id="pcr"></tbody></table><p class="s">Nyalakan jika semua syarat ✓. Mulai dengan pompa singkat (basahi ≤10% area pad) dan jaga suhu sekitar suhu saat pad dinyalakan (±1 °C).</p><p class="s"><b>Matikan jika:</b> RH mencapai 80–85%, suhu turun jauh di bawah suhu nyala pad, ayam bergerombol, atau sekam dekat pad basah. Saat pad mati, pertahankan angin maksimal.</p><p class="s">Panduan Aviagen hanya menyebut semua kipas tunnel menyala, lebih dari 20% ayam megap-megap, dan batas mati RH 80–85%. Syarat umur 15 hari serta batas suhu dan RH untuk ayam muda adalah rancangan saya.</p></section>
+<section><label><span>Lebih dari ±20% ayam megap-megap?</span><input id="pn" type="checkbox" style="width:auto"></label><table class="tt"><thead><tr><th>Syarat menyalakan</th><th>Lt 1</th><th>Lt 2</th></tr></thead><tbody id="pcr"></tbody></table><p class="s">Nyalakan jika semua syarat ✓. Syarat udara luar diabaikan jika suhu dan RH luar belum diisi. Mulai dengan pompa singkat (basahi ≤10% area pad) dan jaga suhu sekitar suhu saat pad dinyalakan (±1 °C).</p><p class="s"><b>Matikan jika:</b> RH mencapai 80–85%, suhu turun jauh di bawah suhu nyala pad, ayam bergerombol, atau sekam dekat pad basah. Saat pad mati, pertahankan angin maksimal.</p><p class="s">Panduan Aviagen hanya menyebut semua kipas tunnel menyala, lebih dari 20% ayam megap-megap, dan batas mati RH 80–85%. Syarat umur 15 hari serta batas suhu dan RH untuk ayam muda adalah rancangan saya.</p></section>
 <h2>Target suhu per usia</h2>
 <section><table class="tt"><thead><tr><th>Usia (hari)</th><th>Target aplikasi</th><th>Ross / Cobb</th><th>Pemanas ON &lt;</th></tr></thead><tbody id="tt"><tr><td>1–3</td><td>30 °C</td><td>30 / 31</td><td>29</td></tr><tr><td>4–7</td><td>28 °C</td><td>27–28 / 29</td><td>27</td></tr><tr><td>8–14</td><td>26 °C</td><td>24–26 / 26</td><td>25</td></tr><tr><td>15–21</td><td>24 °C</td><td>22–24 / 24</td><td>23</td></tr><tr><td>22–28</td><td>22 °C</td><td>21–22 / 22–23</td><td>–</td></tr><tr><td>29–panen</td><td>20 °C</td><td>20–21 / 22</td><td>–</td></tr></tbody></table><p class="s">Angka Ross dan Cobb adalah perkiraan dari Ross Broiler Handbook (Aviagen) dan Cobb Broiler Management Guide 2021. Ross disusun menurut bobot badan, jadi umurnya diperkirakan. Titik pemanas adalah rancangan saya.</p></section>
 <h2>Timer per usia (detik)</h2>
@@ -114,7 +117,7 @@ main{padding-bottom:84px}
 </main>
 <nav id="nv" aria-label="Menu utama"><button type="button" data-t="dash">Dashboard</button><button type="button" data-t="set">Setingan</button><button type="button" data-t="log">Catatan</button><button type="button" data-t="vm">Kalkulator</button></nav>
 <script>
-const $=i=>document.getElementById(i),ids=['u','t1','t2','rh','g','dc','cb','cn','cw','ch','cp'];
+const $=i=>document.getElementById(i),ids=['u','t1','t2','rh','g','dc','cb','cn','cw','ch','cp','ot','oh'];
 const P=[[3,30,30,0,29,'Cek tembolok terisi, air dan pakan mudah dijangkau, sekam hangat.'],[7,28,30,0,27,'Cek pemanas merata, pisahkan anak ayam yang lemah.'],[14,26,45,1,25,'Cek sekam basah dan bau amonia, perluas area sesuai kepadatan.'],[21,24,60,2,23,'Cek kepadatan dan sekam, tambah angin secara bertahap.'],[28,22,90,4,0,'Cek air minum lancar dan sejuk, cek kaki ayam.'],[99,20,100,6,0,'Jalan pelan agar ayam bangun, cek kaki lumpuh dan air minum.']];
 try{const s=JSON.parse(localStorage.getItem('pb')||'{}');ids.forEach(i=>{if(s[i]!=null)$(i).value=s[i]})}catch(e){}
 const blade='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12C9 8 10 3 13 3s3 6-1 9c5-1 9 2 8 5s-6 2-8-4c-1 5-6 7-8 5s2-7 8-6z"/></svg>';
@@ -123,9 +126,12 @@ try{const s=JSON.parse(localStorage.getItem('pbt'));if(s&&s.length==6)T=s}catch(
 const saveT=()=>{try{localStorage.setItem('pbt',JSON.stringify(T))}catch(e){}};
 ['1–3','4–7','8–14','15–21','22–28','29–panen'].forEach((a,i)=>{const r=document.createElement('div');r.className='tr';r.innerHTML='<span>'+a+'</span>';['ON','OFF'].forEach((l,k)=>{const e=document.createElement('input');e.type='number';e.min=1;e.inputMode='numeric';e.value=T[i][k];e.setAttribute('aria-label','Timer '+l+' usia '+a+' hari');e.oninput=()=>{T[i][k]=+e.value>=1?+e.value:D[i][k];saveT();run()};r.appendChild(e)});$('tm').appendChild(r)});
 $('rs').onclick=()=>{T=D.map(x=>[...x]);$('tm').querySelectorAll('input').forEach((e,j)=>e.value=T[j>>1][j%2]);saveT();run()};
+function outd(){const o=$('ot').value,q=$('oh').value;if(o===''&&q==='')return['Udara luar belum diisi (diabaikan)',true];return['Luar ≥28 °C dan RH luar <75%',(o===''||+o>=28)&&(q===''||+q<75)]}
+function padEst(){const o=$('ot').value,q=$('oh').value;if(o===''||q==='')return null;const T=+o,H=+q;if(!(H>=5&&H<=99&&T>-20&&T<50))return null;
+const W=T*Math.atan(0.151977*Math.sqrt(H+8.313659))+Math.atan(T+H)-Math.atan(H-1.676331)+0.00391838*Math.pow(H,1.5)*Math.atan(0.023101*H)-4.686035;return T-0.75*(T-W)}
 let R={};const pdc=()=>$('pn').checked;
-function pc(u,n,mx,t,rh){const h=u>=29;return [['Usia 15 hari ke atas',u>=15],['Semua blower sudah maksimal',mx>0&&n==mx],['Suhu '+(h?'≥27':'≥28')+' °C',t>=(h?27:28)],['RH di bawah '+(h?80:75)+'%',rh<(h?80:75)],['Ayam megap-megap >20%',pdc()]]}
-function padTxt(u,n,mx,t,rh){return pc(u,n,mx,t,rh).slice(0,4).every(x=>x[1])?(pdc()?'ON':'SIAP, cek ayam megap-megap'):'OFF'}
+function pc(u,n,mx,t,rh){const h=u>=29;return [['Usia 15 hari ke atas',u>=15],['Semua blower sudah maksimal',mx>0&&n==mx],['Suhu '+(h?'≥27':'≥28')+' °C',t>=(h?27:28)],['RH di bawah '+(h?80:75)+'%',rh<(h?80:75)],outd(),['Ayam megap-megap >20%',pdc()]]}
+function padTxt(u,n,mx,t,rh){return pc(u,n,mx,t,rh).slice(0,5).every(x=>x[1])?(pdc()?'ON':'SIAP, cek ayam megap-megap'):'OFF'}
 const E=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function ageFromDoc(){const v=$('dc').value;if(!v)return;const a=Math.floor((new Date().setHours(0,0,0,0)-new Date(v+'T00:00:00'))/864e5)+1;if(a>=1)$('u').value=Math.min(a,45)}
 function calc(u,mx,on,ok){
@@ -160,6 +166,8 @@ const k=$('dp'+f),c=al?'er':pd=='OFF'?'ok':'wa';k.textContent=al?'Alarm':pd=='OF
 function dashTop(u,tg,ok){
 $('dage').textContent=ok?'Hari ke-'+u:'Isi usia';$('dtg').textContent=ok?'Target '+tg+' °C':'';
 const al=A[1]||A[2];$('da').textContent=al?'Alarm: suhu jauh dari target':'Alarm: semua normal';$('da').className='al '+(al?'er':'ok');
+const o=$('ot').value,q=$('oh').value,pe=padEst();
+$('dout').textContent=(o===''&&q==='')?'Isi suhu dan RH luar di menu Setingan agar syarat pad lebih akurat.':'Luar kandang: '+(o===''?'-':(+o).toFixed(1).replace('.',',')+' °C')+', RH '+(q===''?'-':q+'%')+(pe!=null?'. Perkiraan suhu setelah pad sekitar '+pe.toFixed(1).replace('.',',')+' °C (efisiensi 75%).':'.');
 const T=tdy(),tot=L.reduce((s,x)=>s+(+x.m||0),0),pop=2*(+$('cp').value||0);
 $('dm').textContent=L.filter(x=>x.d==T).reduce((s,x)=>s+(+x.m||0),0)+' ekor';
 $('dk').textContent=pop?(tot/pop*100).toFixed(2).replace('.',',')+'%':'-';
